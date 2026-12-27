@@ -416,6 +416,31 @@
       .btn.is-disabled { opacity: 0.45; pointer-events: none; }
       .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
 
+      /* ---------- boribbang field & package gallery ---------- */
+      .gallery-grid { display: grid; gap: 16px; }
+      @media (min-width: 600px) { .gallery-grid { grid-template-columns: 1fr 1fr; gap: 18px; } }
+      .gallery-card {
+        margin: 0; background: var(--card); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .gallery-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+      .gallery-card.package img { object-fit: contain; }
+      .gallery-card figcaption { padding: 14px 18px 16px; }
+      .gallery-card figcaption strong { display: block; font-size: 1.02rem; margin-bottom: 2px; }
+      .gallery-card figcaption span { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
+      .video-card {
+        margin: 22px auto 0; max-width: 880px; background: var(--card);
+        border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; box-shadow: var(--shadow);
+      }
+      @media (min-width: 600px) { .video-card { margin-top: 26px; } }
+      .video-frame { background: #1a120a; }
+      .video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #1a120a; }
+      .video-card figcaption { padding: 14px 18px 16px; }
+      .video-card figcaption strong { display: block; font-size: 1.02rem; margin-bottom: 2px; }
+      .video-card figcaption span { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .btn { transition: none; }
@@ -630,6 +655,40 @@
               </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- boribbang field & package gallery -->
+      <section class="section" id="gallery">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>익산 달콩 보리빵 · 현장과 패키지</h2>
+            <p>갓 구워낸 보리빵 한 판과 선물용 패키지, 축제·행사 부스의 현장 모습을 사진과 영상으로 담았습니다.</p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-card package">
+              <img src="media/package.jpg" width="770" height="578" loading="lazy" decoding="async" alt="익산 달콩 보리빵 패키지 디자인 — 크림빛 선물 상자 2개와 직사각 상자 1개" />
+              <figcaption><strong>보리빵 패키지 디자인</strong><span>선물하기 좋은 담백한 크림빛 상자, 받는 분께 정성이 그대로 전해집니다.</span></figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img src="media/baked-tray.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="갓 구워낸 보리빵이 가득 담긴 검은 철판 트레이" />
+              <figcaption><strong>갓 구워낸 보리빵 한 판</strong><span>오븐에서 막 꺼낸 노릇한 보리빵, 한 판 가득 구워 냅니다.</span></figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img src="media/baked-closeup.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="촉촉하게 부풀어 오른 보리빵 가까이 보기" />
+              <figcaption><strong>촉촉한 보리빵 가까이 보기</strong><span>겉은 노릇하게, 속은 촉촉하게. 직접 키운 우리 보리로 구웠습니다.</span></figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img src="media/booth-banner.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="축제 행사 부스 — 토끼가 그려진 '촉촉함의 끝판왕 익산 달콩보리빵' 현수막과 테이블 위 보리빵·패키지" />
+              <figcaption><strong>축제·행사 부스 현장</strong><span>‘촉촉함의 끝판왕 익산 달콩보리빵’ 현수막과 함께한 부스입니다.</span></figcaption>
+            </figure>
+          </div>
+          <figure class="video-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="media/boribbang-poster.jpg" src="media/boribbang-video.mp4" width="1280" height="720" aria-label="오븐에서 갓 구워낸 보리빵을 트레이에 담아 보여 주는 영상"></video>
+            </div>
+            <figcaption><strong>오븐에서 막 나온 보리빵, 영상으로 만나 보세요</strong><span>위생복과 장갑을 갖추고 오븐에서 보리빵을 꺼내는 현장을 담았습니다. (약 35초)</span></figcaption>
+          </figure>
         </div>
       </section>
 
