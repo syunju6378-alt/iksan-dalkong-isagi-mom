@@ -150,8 +150,26 @@
         margin: 0; width: 100%; border-radius: 24px; overflow: hidden; background: #2a1a0a;
         border: 1px solid rgba(246, 231, 200, 0.3); box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.65);
       }
-      .hero-main img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
+      .hero-main img, .hero-main video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
+      .hero-media { position: relative; }
+      .hero-media video { background: #2a1a0a; cursor: pointer; }
+      .hero-sound {
+        position: absolute; right: 14px; bottom: 14px; z-index: 2;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 44px; padding: 10px 16px; border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.38); background: rgba(20, 12, 4, 0.72); color: #fff7e8;
+        font: inherit; font-size: 0.92rem; font-weight: 700; line-height: 1; white-space: nowrap;
+        cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+        box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.7);
+        transition: background 0.15s ease, transform 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .hero-sound:hover { background: rgba(20, 12, 4, 0.88); }
+      .hero-sound:active { transform: scale(0.97); }
+      .hero-sound:focus-visible { outline: 2px solid #f0c66d; outline-offset: 2px; }
+      .hero-sound[aria-pressed="true"] { background: rgba(201, 138, 45, 0.92); border-color: rgba(255, 255, 255, 0.55); color: #241708; }
       @media (max-width: 599px) { .hero-main { border-radius: 0; width: calc(100% + 40px); margin-inline: -20px; border-left: 0; border-right: 0; } }
+      @media (max-width: 599px) { .hero-sound { right: 12px; bottom: 12px; padding: 10px 14px; font-size: 0.88rem; } }
       .hero-more { display: grid; gap: 10px; padding: 16px 0 36px; }
       @media (min-width: 640px) { .hero-more { grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px 0 44px; } }
       .hero-mini {
@@ -510,7 +528,10 @@
             <p class="hero-note">1개씩 골고루 담아 상품 금액 합계 5만원 이상이면 택배 주문 가능 · 택배비 5,000원 별도(주문 1건당 한 번만) · 전화·문자 010-7746-6378</p>
           </div>
           <figure class="hero-main">
-            <img src="media/hero-bakery-isagi.jpg" width="1344" height="756" alt="미니어처 빵가게에서 갓 구운 달콩 보리빵을 들고 웃는 이삭이 엄마와 초록 이삭이, 오븐과 선반 위 달콩 보리빵 선물 포장지·선물 상자" fetchpriority="high" />
+            <div class="hero-media">
+              <video id="hero-video" src="media/hero-bunny-feast.mp4" poster="media/hero-bunny-poster.jpg" width="1280" height="720" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="황금 보리밭 미니어처 빵집에 찾아온 하얀 토끼에게 이삭이 엄마가 갓 구운 달콩 보리빵을 대접하고 다람쥐·사슴·너구리가 함께 나눠 먹는 20초 영상"></video>
+              <button type="button" class="hero-sound" id="hero-sound" aria-label="영상 소리 켜기" aria-pressed="false">🔊 소리 켜기</button>
+            </div>
           </figure>
         </div>
         <div class="wrap hero-more">
@@ -1173,6 +1194,34 @@
         });
 
         render();
+      })();
+    </script>
+    <script>
+      (function () {
+        var video = document.getElementById("hero-video");
+        var btn = document.getElementById("hero-sound");
+        if (!video || !btn) return;
+        function sync() {
+          var muted = video.muted;
+          btn.textContent = muted ? "🔊 소리 켜기" : "🔇 소리 끄기";
+          btn.setAttribute("aria-label", muted ? "영상 소리 켜기" : "영상 소리 끄기");
+          btn.setAttribute("aria-pressed", muted ? "false" : "true");
+        }
+        function toggle() {
+          video.muted = !video.muted;
+          if (video.paused) {
+            var p = video.play();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+          }
+          sync();
+        }
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggle();
+        });
+        video.addEventListener("click", toggle);
+        video.addEventListener("volumechange", sync);
+        sync();
       })();
     </script>
   </body>
